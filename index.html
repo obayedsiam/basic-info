@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obayed Bin Mahfuz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    background: linear-gradient(135deg, #7ec09f, #527ac9);
+    height: 260px;
+    text-align: center;
+    color: white;
+    position: relative;
+    padding-top: 70px;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 6px;
+}
+
+/* ===== ICON BUTTONS ===== */
+
+.icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: -30px;
+}
+
+.circle-btn {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.circle-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* ===== DESCRIPTION ===== */
+
+.description {
+    text-align: center;
+    padding: 25px 20px;
+    color: #6b7280;
+    font-size: 14px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* ===== CONTACT CARD ===== */
+
+.card {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    background: #f4f6f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-text small {
+    color: #888;
+    font-size: 11px;
+}
+
+.contact-text p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ===== BUTTON ===== */
+
+.add-contact {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    background: #527ac9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-contact:hover {
+    background: #3e66b5;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .header h1 { font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Obayed Bin Mahfuz</h1>
+    <h2>Software Engineer</h2>
+</div>
+
+<div class="icon-row">
+    <div class="circle-btn" onclick="window.location.href='tel:+8801534750194'">📞</div>
+    <div class="circle-btn" onclick="window.location.href='mailto:obayed.mahfuz@gmail.com'">✉️</div>
+    <div class="circle-btn" onclick="window.open('https://maps.google.com?q=Dhaka,Bangladesh')">📍</div>
+</div>
+
+<div class="description">
+Full Stack Java Developer specializing in scalable web applications using Java & Spring Boot.
+Responsible for backend development, API integration, database management, and secure authentication implementation.
+</div>
+
+<div class="card">
+
+    <div class="contact-item">
+        <div class="icon-box">📞</div>
+        <div class="contact-text">
+            <small>Phone</small>
+            <p>+8801534750194</p>
+        </div>
+    </div>
+
+    <div class="contact-item">
+        <div class="icon-box">✉️</div>
+        <div class="contact-text">
+            <small>Email</small>
+            <p>obayed.mahfuz@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="contact-item">
+        <div class="icon-box">🌐</div>
+        <div class="contact-text">
+            <small>Website</small>
+            <p>obayedsiam.wordpress.com</p>
+        </div>
+    </div>
+
+    <div class="contact-item">
+        <div class="icon-box">📍</div>
+        <div class="contact-text">
+            <small>Location</small>
+            <p>North Vashantek Road, Dhaka, Bangladesh</p>
+        </div>
+    </div>
+
+    <div class="contact-item">
+        <div class="icon-box">🏢</div>
+        <div class="contact-text">
+            <small>Company</small>
+            <p>Compax Digital – Software Engineer</p>
+        </div>
+    </div>
+
+    <button class="add-contact" onclick="downloadVCard()">Add Contact</button>
+
+</div>
+
+<script>
+function downloadVCard() {
+    const vcard = `
+BEGIN:VCARD
+VERSION:3.0
+FN:Obayed Bin Mahfuz
+TITLE:Software Engineer
+ORG:Compax Digital
+TEL:+8801534750194
+EMAIL:obayed.mahfuz@gmail.com
+ADR:North Vashantek Road, Dhaka, Bangladesh
+END:VCARD
+`;
+
+    const blob = new Blob([vcard], { type: "text/vcard" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Obayed_Bin_Mahfuz.vcf";
+    link.click();
+}
+</script>
+
+</body>
+</html>
